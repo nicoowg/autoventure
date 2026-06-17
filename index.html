@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AutoVenture Systems — AI automation that pays for itself</title>
+<meta name="description" content="We build AI automations for SMBs and agencies: instant lead response, content and proposal autopilot, and automated ops reporting. Setup in a week." />
+
+<!-- ============ GOOGLE ANALYTICS (GA4) — replace G-XXXXXXXXXX, then uncomment ============ -->
+<!--
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+<!-- =================================================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#15151B; --ink-soft:#43434F; --ink-mute:#7A7A88;
+    --paper:#FBFAF7; --paper-2:#F2F0EA; --line:#E6E3DB; --card:#FFFFFF;
+    --accent:#2B49FF; --accent-ink:#1B30C4; --accent-wash:#EDF0FF;
+    --signal:#117A4E;
+    --r-lg:22px; --r-md:14px; --r-sm:10px;
+    --shadow:0 1px 2px rgba(20,20,30,.04), 0 8px 30px -12px rgba(20,20,30,.14);
+    --shadow-lift:0 2px 4px rgba(20,20,30,.05), 0 24px 50px -18px rgba(43,73,255,.28);
+    --ease:cubic-bezier(.22,.61,.36,1); --ease-out:cubic-bezier(.16,1,.3,1);
+    --maxw:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif; color:var(--ink);
+    background:var(--paper); line-height:1.6; -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif; font-weight:500; line-height:1.04; letter-spacing:-.01em}
+  a{color:inherit; text-decoration:none}
+  .accent{color:var(--accent)}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:saturate(140%) blur(12px);
+    background:rgba(251,250,247,.78); border-bottom:1px solid transparent; transition:border-color .3s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; height:68px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.02em; font-size:17px}
+  .brand .mark{width:26px; height:26px; border-radius:7px; background:linear-gradient(135deg,var(--accent),#6E82FF);
+    display:grid; place-items:center; color:#fff; font-family:'Fraunces',serif; font-size:16px; box-shadow:0 4px 12px -4px rgba(43,73,255,.6)}
+  .nav-links{display:flex; gap:30px; align-items:center}
+  .nav-links a{font-size:14.5px; color:var(--ink-soft); transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px;
+    padding:12px 22px; border-radius:999px; transition:transform .25s var(--ease-out), box-shadow .25s, background .2s; cursor:pointer; border:0}
+  .btn-primary{background:var(--ink); color:var(--paper)}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-lift); background:#000}
+  .btn-accent{background:var(--accent); color:#fff}
+  .btn-accent:hover{transform:translateY(-2px); box-shadow:var(--shadow-lift)}
+  .btn-ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ink); transform:translateY(-2px)}
+  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:88px 0 64px; position:relative; overflow:hidden}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr; gap:40px}}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; letter-spacing:.02em;
+    color:var(--accent-ink); background:var(--accent-wash); padding:7px 14px; border-radius:999px; margin-bottom:24px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--signal); box-shadow:0 0 0 0 rgba(17,122,78,.5); animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(17,122,78,.45)}70%{box-shadow:0 0 0 8px rgba(17,122,78,0)}100%{box-shadow:0 0 0 0 rgba(17,122,78,0)}}
+  .hero h1{font-size:clamp(40px,6vw,68px); margin-bottom:22px}
+  .hero h1 em{font-style:italic; color:var(--accent); padding-right:.08em}
+  .hero .lede{font-size:19px; color:var(--ink-soft); max-width:30ch; margin-bottom:32px}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+  .trust{margin-top:26px; font-size:13.5px; color:var(--ink-mute); display:flex; gap:18px; flex-wrap:wrap}
+  .trust span{display:inline-flex; gap:7px; align-items:center}
+  .trust svg{flex:none}
+
+  /* hero visual: a faux "inbox -> sorted" panel */
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); box-shadow:var(--shadow);
+    padding:18px; position:relative}
+  .panel .ph{display:flex; align-items:center; justify-content:space-between; padding:4px 6px 14px; border-bottom:1px solid var(--line); margin-bottom:12px}
+  .panel .ph b{font-family:'Fraunces',serif; font-weight:500; font-size:16px}
+  .panel .ph small{font-size:12px; color:var(--ink-mute)}
+  .lead-row{display:grid; grid-template-columns:1fr auto; gap:10px; padding:11px 12px; border-radius:var(--r-sm);
+    background:var(--paper); margin-bottom:9px; border:1px solid var(--line); opacity:0; transform:translateY(8px); animation:rowin .6s var(--ease-out) forwards}
+  .lead-row:nth-child(2){animation-delay:.15s}.lead-row:nth-child(3){animation-delay:.3s}.lead-row:nth-child(4){animation-delay:.45s}
+  @keyframes rowin{to{opacity:1;transform:none}}
+  .lead-row .who{font-weight:600; font-size:14px}
+  .lead-row .msg{font-size:12.5px; color:var(--ink-mute); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:34ch}
+  .tag{font-size:11px; font-weight:700; padding:4px 9px; border-radius:999px; align-self:center; letter-spacing:.02em}
+  .tag.hot{background:#FDEBE7; color:#C0341B}.tag.warm{background:#FFF4E0; color:#A4690A}.tag.cold{background:#EEF1F5; color:#5A6573}
+  .panel .pf{font-size:12.5px; color:var(--signal); font-weight:600; display:flex; align-items:center; gap:7px; padding:10px 6px 2px}
+
+  /* ---------- section scaffolding ---------- */
+  section{padding:84px 0}
+  .sec-head{max-width:640px; margin-bottom:52px}
+  .kicker{font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:14px}
+  .sec-head h2{font-size:clamp(30px,4.4vw,46px); margin-bottom:16px}
+  .sec-head p{font-size:18px; color:var(--ink-soft)}
+
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+  .step{padding:28px; border-radius:var(--r-md); background:var(--paper-2); border:1px solid var(--line)}
+  .step .n{font-family:'Fraunces',serif; font-size:15px; color:var(--accent); font-weight:600; margin-bottom:12px}
+  .step h3{font-size:20px; margin-bottom:8px}
+  .step p{font-size:15px; color:var(--ink-soft)}
+
+  /* service cards */
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  .av-card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg);
+    padding:30px 28px 28px; display:flex; flex-direction:column; box-shadow:var(--shadow);
+    transition:transform .35s var(--ease-out), box-shadow .35s, border-color .35s}
+  .av-card:hover{transform:translateY(-6px); box-shadow:var(--shadow-lift); border-color:#D8D4C9}
+  .av-card--featured{border-color:var(--accent)}
+  .av-card__badge{position:absolute; top:-12px; left:28px; background:var(--accent); color:#fff; font-size:12px;
+    font-weight:700; padding:5px 12px; border-radius:999px; letter-spacing:.02em}
+  .av-card__name{font-size:23px; margin-bottom:8px}
+  .av-card__tag{font-weight:600; font-size:15px; color:var(--ink); margin-bottom:14px}
+  .av-card__desc{font-size:14.5px; color:var(--ink-soft); margin-bottom:18px}
+  .av-card__list{list-style:none; margin-bottom:22px; display:flex; flex-direction:column; gap:9px}
+  .av-card__list li{font-size:14px; color:var(--ink-soft); padding-left:24px; position:relative}
+  .av-card__list li::before{content:""; position:absolute; left:0; top:7px; width:13px; height:8px;
+    border-left:2px solid var(--accent); border-bottom:2px solid var(--accent); transform:rotate(-45deg)}
+  .av-card__price{margin-top:auto; font-size:15px; color:var(--ink-mute); margin-bottom:18px}
+  .av-card__price strong{font-family:'Fraunces',serif; font-size:30px; color:var(--ink); font-weight:600}
+  .av-card__price span{font-size:14px}
+  .av-card__cta{display:block; text-align:center; padding:13px; border-radius:999px; font-weight:600; font-size:15px;
+    background:var(--paper-2); color:var(--ink); transition:background .2s,transform .25s var(--ease-out)}
+  .av-card__cta:hover{background:var(--ink); color:var(--paper); transform:translateY(-2px)}
+  .av-card--featured .av-card__cta{background:var(--accent); color:#fff}
+  .av-card--featured .av-card__cta:hover{background:var(--accent-ink)}
+
+  /* pricing table */
+  #pricing{background:var(--paper-2)}
+  .toggle{display:inline-flex; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; gap:4px; margin-bottom:34px}
+  .toggle button{border:0; background:transparent; padding:9px 18px; border-radius:999px; font-weight:600; font-size:14px; color:var(--ink-soft); cursor:pointer; transition:.25s var(--ease)}
+  .toggle button.on{background:var(--ink); color:var(--paper)}
+  .ptable-wrap{overflow-x:auto; border-radius:var(--r-lg); border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow)}
+  table.pricing{width:100%; border-collapse:collapse; min-width:640px}
+  table.pricing th, table.pricing td{padding:18px 20px; text-align:left; border-bottom:1px solid var(--line); font-size:15px}
+  table.pricing thead th{font-family:'Inter'; font-weight:700; font-size:13px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-mute); background:var(--paper)}
+  table.pricing tbody tr:last-child td{border-bottom:0}
+  table.pricing td.svc{font-weight:600}
+  table.pricing td.svc small{display:block; font-weight:400; color:var(--ink-mute); font-size:13px; margin-top:2px}
+  table.pricing td .num{font-family:'Fraunces',serif; font-size:19px; font-weight:600}
+  .col-dkk{background:var(--accent-wash)}
+  .price-note{margin-top:18px; font-size:14px; color:var(--ink-mute)}
+
+  /* testimonials */
+  .quotes{display:grid; grid-template-columns:repeat(3,1fr); gap:24px}
+  @media(max-width:900px){.quotes{grid-template-columns:1fr}}
+  .quote{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:28px; box-shadow:var(--shadow)}
+  .quote .stars{color:#E0A21A; letter-spacing:3px; margin-bottom:14px; font-size:15px}
+  .quote p{font-size:16px; color:var(--ink); margin-bottom:20px; font-family:'Fraunces',serif; line-height:1.4}
+  .quote .who{display:flex; align-items:center; gap:12px}
+  .quote .av{width:42px; height:42px; border-radius:50%; background:var(--paper-2); display:grid; place-items:center; font-weight:700; color:var(--ink-mute)}
+  .quote .who b{font-size:14.5px; display:block}
+  .quote .who small{font-size:13px; color:var(--ink-mute)}
+  .ph-banner{background:#FFF8E6; border:1px dashed #E0A21A; color:#7A5A05; border-radius:var(--r-md);
+    padding:13px 18px; font-size:13.5px; margin-bottom:26px; font-weight:500}
+
+  /* faq */
+  .faq{max-width:780px; margin:0 auto}
+  details{border-bottom:1px solid var(--line); padding:4px 0}
+  details summary{list-style:none; cursor:pointer; padding:20px 44px 20px 4px; font-weight:600; font-size:17px; position:relative; transition:color .2s}
+  details summary::-webkit-details-marker{display:none}
+  details summary:hover{color:var(--accent)}
+  details summary::after{content:"+"; position:absolute; right:8px; top:50%; transform:translateY(-50%); font-size:24px; font-weight:400; color:var(--accent); transition:transform .3s var(--ease)}
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  details .ans{padding:0 44px 22px 4px; color:var(--ink-soft); font-size:15.5px}
+
+  /* final cta */
+  .cta-band{background:var(--ink); color:var(--paper); border-radius:28px; padding:64px 48px; text-align:center; position:relative; overflow:hidden}
+  .cta-band::before{content:""; position:absolute; inset:0; background:radial-gradient(600px 300px at 50% -20%, rgba(43,73,255,.4), transparent)}
+  .cta-band h2{font-size:clamp(30px,4.4vw,46px); margin-bottom:16px; position:relative}
+  .cta-band p{color:rgba(251,250,247,.72); font-size:18px; max-width:46ch; margin:0 auto 30px; position:relative}
+  .cta-band .btn-accent{position:relative}
+
+  /* footer */
+  footer{padding:56px 0 40px; border-top:1px solid var(--line); margin-top:84px}
+  .foot-grid{display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; margin-bottom:36px}
+  .foot-grid .brand{margin-bottom:14px}
+  .foot-col h4{font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-mute); margin-bottom:14px; font-family:'Inter'; font-weight:700}
+  .foot-col a{display:block; color:var(--ink-soft); font-size:14.5px; margin-bottom:9px; transition:color .2s}
+  .foot-col a:hover{color:var(--accent)}
+  .foot-bottom{font-size:13px; color:var(--ink-mute); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:24px}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out)}
+  .reveal.in{opacity:1; transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none}
+    .lead-row{animation:none; opacity:1; transform:none}
+    .eyebrow .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark">A</span> AutoVenture<span style="color:var(--ink-mute);font-weight:500">&nbsp;Systems</span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary" href="#contact">Book a fit call</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Live in ~1 week. No new hires.</span>
+      <h1>AI automation that <em>pays for itself</em> by the second month.</h1>
+      <p class="lede">We build the boring-but-expensive parts of your business to run themselves — lead response, content, and reporting.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#contact">Book a 15-min fit call</a>
+        <a class="btn btn-ghost" href="#services">See the 3 services</a>
+      </div>
+      <div class="trust">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#117A4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Fixed monthly price</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#117A4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Cancel anytime, 30 days</span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#117A4E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> You own the output</span>
+      </div>
+    </div>
+    <div class="panel reveal">
+      <div class="ph"><b>Inbox — auto-triaged</b><small>just now</small></div>
+      <div class="lead-row"><div><div class="who">Maria L.</div><div class="msg">Need a quote for a full bathroom reno…</div></div><span class="tag hot">HOT</span></div>
+      <div class="lead-row"><div><div class="who">Tom R.</div><div class="msg">Do you cover the north side of town?</div></div><span class="tag warm">WARM</span></div>
+      <div class="lead-row"><div><div class="who">Newsletter signup</div><div class="msg">Added to nurture sequence</div></div><span class="tag cold">COLD</span></div>
+      <div class="lead-row"><div><div class="who">Priya S.</div><div class="msg">Ready to book — what's your availability?</div></div><span class="tag hot">HOT</span></div>
+      <div class="pf"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="#117A4E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 4 leads sorted &amp; replied in 11 seconds</div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">How it works</div>
+      <h2>You hand off a process. It runs itself.</h2>
+      <p>No platform to learn, no team to manage. We build it on your existing tools and keep it tuned.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">01 — You send</div><h3>The work you're drowning in</h3><p>A 15-minute call and access to the tools involved — your inbox, CRM, sheets, or brand assets. That's the whole lift on your side.</p></div>
+      <div class="step reveal"><div class="n">02 — We build</div><h3>An AI workflow on your stack</h3><p>We wire Claude into your tools, tune it to your voice and rules, and test it on real examples until the output is something you'd send yourself.</p></div>
+      <div class="step reveal"><div class="n">03 — You get</div><h3>Hours back, every week</h3><p>It runs in the background. You review what matters, approve, and move on. We monitor and improve it for a fixed monthly fee.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Services</div>
+      <h2>Three systems. Pick the one that hurts most.</h2>
+      <p>Each is a self-contained build with a fixed setup and a flat monthly fee. Start with one, stack the rest later.</p>
+    </div>
+    <div class="cards">
+      <article class="av-card reveal">
+        <h3 class="av-card__name">Lead Triage Engine</h3>
+        <p class="av-card__tag">Every lead answered in under 5 minutes.</p>
+        <p class="av-card__desc">Inbound leads get read by AI the moment they arrive — classified hot/warm/cold, given a draft reply in your voice, and pushed to your CRM.</p>
+        <ul class="av-card__list"><li>Instant first response, 24/7</li><li>Hot/warm/cold scoring + intent</li><li>Auto-routed to your CRM or sheet</li></ul>
+        <p class="av-card__price"><strong>from DKK 6,000</strong><span>/mo</span></p>
+        <a class="av-card__cta" href="#contact">Book a fit call</a>
+      </article>
+      <article class="av-card av-card--featured reveal">
+        <span class="av-card__badge">Most popular</span>
+        <h3 class="av-card__name">Content &amp; Proposal Autopilot</h3>
+        <p class="av-card__tag">4× your output. Proposals in minutes.</p>
+        <p class="av-card__desc">A short brief in, on-brand content and client-ready proposals out — matched to your tone and ready for a quick human edit.</p>
+        <ul class="av-card__list"><li>Blog, social &amp; newsletter drafts</li><li>Intake notes -> priced proposal</li><li>Your voice, your templates</li></ul>
+        <p class="av-card__price"><strong>from DKK 8,000</strong><span>/mo</span></p>
+        <a class="av-card__cta" href="#contact">Book a fit call</a>
+      </article>
+      <article class="av-card reveal">
+        <h3 class="av-card__name">Ops Reporting &amp; Data-Sync Bot</h3>
+        <p class="av-card__tag">One weekly report. Tools in sync.</p>
+        <p class="av-card__desc">Pulls from your sheets, Stripe and CRM, writes a weekly report you'll actually read, flags anomalies, and keeps your tools in sync.</p>
+        <ul class="av-card__list"><li>Automated weekly report</li><li>Anomaly &amp; trend flags</li><li>Two-way data sync</li></ul>
+        <p class="av-card__price"><strong>from DKK 7,000</strong><span>/mo</span></p>
+        <a class="av-card__cta" href="#contact">Book a fit call</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Pricing</div>
+      <h2>Flat monthly. Same price logic everywhere.</h2>
+      <p>Pick monthly or save with a commitment. Local currency, no surprises. Setup is one-time.</p>
+    </div>
+    <div class="toggle reveal" role="group" aria-label="Billing term">
+      <button class="on" data-term="monthly">Monthly</button>
+      <button data-term="annual">Annual (save 16%)</button>
+    </div>
+    <div class="ptable-wrap reveal">
+      <table class="pricing">
+        <thead>
+          <tr><th>Service</th><th class="col-dkk">Denmark (DKK)</th><th>USA (USD)</th><th>UK (GBP)</th><th>EU (EUR)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="svc">Lead Triage Engine<small>Setup from DKK 4,000</small></td>
+            <td class="col-dkk"><span class="num" data-m="6,000" data-a="5,040">6,000</span> kr</td>
+            <td><span class="num" data-m="950" data-a="798">950</span> $</td>
+            <td><span class="num" data-m="750" data-a="630">750</span> £</td>
+            <td><span class="num" data-m="850" data-a="714">850</span> €</td>
+          </tr>
+          <tr>
+            <td class="svc">Content &amp; Proposal Autopilot<small>Setup from DKK 6,000</small></td>
+            <td class="col-dkk"><span class="num" data-m="8,000" data-a="6,720">8,000</span> kr</td>
+            <td><span class="num" data-m="1,250" data-a="1,050">1,250</span> $</td>
+            <td><span class="num" data-m="1,000" data-a="840">1,000</span> £</td>
+            <td><span class="num" data-m="1,150" data-a="966">1,150</span> €</td>
+          </tr>
+          <tr>
+            <td class="svc">Ops Reporting &amp; Data-Sync Bot<small>Setup from DKK 5,000</small></td>
+            <td class="col-dkk"><span class="num" data-m="7,000" data-a="5,880">7,000</span> kr</td>
+            <td><span class="num" data-m="1,100" data-a="924">1,100</span> $</td>
+            <td><span class="num" data-m="875" data-a="735">875</span> £</td>
+            <td><span class="num" data-m="1,000" data-a="840">1,000</span> €</td>
+          </tr>
+          <tr>
+            <td class="svc">Operations Stack <small>all three, best value</small></td>
+            <td class="col-dkk"><span class="num" data-m="18,000" data-a="15,120">18,000</span> kr</td>
+            <td><span class="num" data-m="2,800" data-a="2,352">2,800</span> $</td>
+            <td><span class="num" data-m="2,250" data-a="1,890">2,250</span> £</td>
+            <td><span class="num" data-m="2,600" data-a="2,184">2,600</span> €</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="price-note reveal">6-month prepay −10% and setup halved · Annual prepay −16% and setup waived · Any 2 services −10% on the combined monthly. Prices exclude VAT/moms where applicable.</p>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head reveal" style="max-width:700px">
+      <div class="kicker">Founding clients</div>
+      <h2>Be one of our first three clients.</h2>
+      <p>We're taking on a small founding cohort at a locked rate, with extra hands-on setup. In exchange we ask for honest feedback and — only if you're genuinely happy — a short testimonial. Low risk, full attention.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div style="width:46px;height:46px;border-radius:12px;background:var(--accent-wash);display:grid;place-items:center;margin-bottom:18px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2" stroke="#2B49FF" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" stroke="#2B49FF" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin-bottom:8px">Founder pricing, locked</h3>
+        <p style="font-family:'Inter';font-size:15px;line-height:1.6;color:var(--ink-soft);margin:0">Join now and your monthly rate is fixed for 12 months, even as standard prices rise. The earliest clients always get the best deal.</p>
+      </div>
+      <div class="quote reveal">
+        <div style="width:46px;height:46px;border-radius:12px;background:var(--accent-wash);display:grid;place-items:center;margin-bottom:18px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6l7-3Z" stroke="#2B49FF" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#2B49FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin-bottom:8px">30-day money-back setup</h3>
+        <p style="font-family:'Inter';font-size:15px;line-height:1.6;color:var(--ink-soft);margin:0">If your automation isn't live and saving you time within 30 days, your setup fee comes back. The risk sits with us, not you.</p>
+      </div>
+      <div class="quote reveal">
+        <div style="width:46px;height:46px;border-radius:12px;background:var(--accent-wash);display:grid;place-items:center;margin-bottom:18px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="#2B49FF" stroke-width="2"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0" stroke="#2B49FF" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-weight:500;font-size:20px;margin-bottom:8px">Straight to the builder</h3>
+        <p style="font-family:'Inter';font-size:15px;line-height:1.6;color:var(--ink-soft);margin:0">No account managers, no handoffs. You talk directly to the person who designs, builds, and tunes your system.</p>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:38px">
+      <a class="btn btn-accent" href="#contact">Claim a founding spot</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin:0 auto 44px; text-align:center">
+      <div class="kicker">FAQ</div>
+      <h2>The questions everyone asks.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal" open><summary>How fast can you get this live?</summary><div class="ans">Most setups go live in about a week; the Content and Reporting builds can take up to two weeks if your stack is more involved. We agree the timeline before any payment.</div></details>
+      <details class="reveal"><summary>Do I have to switch tools or learn a platform?</summary><div class="ans">No. We build on the tools you already use — your inbox, CRM, sheets, Stripe, and so on. There's no new dashboard for you to log into and nothing for your team to learn.</div></details>
+      <details class="reveal"><summary>What if the AI makes a mistake?</summary><div class="ans">By default, AI output is drafted for your approval, not sent blind. You decide what runs fully automatically and what waits for a human click. We tune the system on your real examples until you trust it, and we monitor it every month.</div></details>
+      <details class="reveal"><summary>Who owns the data and the output?</summary><div class="ans">You do. You own all final content, data, and deliverables. We keep our own reusable templates and workflow frameworks, licensed to you while we work together.</div></details>
+      <details class="reveal"><summary>Is my data safe and GDPR-compliant?</summary><div class="ans">We only process the data needed to run your automation, we don't sell it, and we'll sign a Data Processing Agreement where required. For EU clients we follow GDPR and document the sub-processors involved.</div></details>
+      <details class="reveal"><summary>What does the monthly fee actually cover?</summary><div class="ans">Hosting and monitoring of your automation, prompt and rule tuning as your business changes, fixes when a connected tool updates, and a few hours of improvements each month. It's a running system, not a one-off project.</div></details>
+      <details class="reveal"><summary>Can I cancel?</summary><div class="ans">Yes — monthly plans are rolling with 30 days' notice. Prepaid 6-month and annual plans run their term. Setup fees are non-refundable once the build has started.</div></details>
+      <details class="reveal"><summary>What do you need from me to start?</summary><div class="ans">A 15-minute call to confirm fit, then access to the relevant tools and one point of contact for approvals. We handle the rest of the build.</div></details>
+      <details class="reveal"><summary>Will this replace my team?</summary><div class="ans">No — it removes the repetitive work so your team spends time on the parts that need a human. Most clients use it to grow without the next admin hire, not to cut staff.</div></details>
+      <details class="reveal"><summary>Do you work outside Denmark?</summary><div class="ans">Yes. We work with clients across the EU, the UK, and the US, and invoice in your local currency (DKK, EUR, GBP, or USD).</div></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Find the one process worth automating first.</h2>
+      <p>Book a free 15-minute fit call. We'll name the highest-value automation for your business — whether or not you hire us.</p>
+      <a class="btn btn-accent" href="mailto:nico.autoventure@gmail.com?subject=Fit%20call%20—%20AutoVenture">Book your fit call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:280px">
+        <a class="brand" href="#top"><span class="mark">A</span> AutoVenture Systems</a>
+        <p style="color:var(--ink-soft); font-size:14.5px">AI automation for SMBs and agencies across Denmark, the EU, the UK, and the US.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <a href="#services">Lead Triage Engine</a>
+        <a href="#services">Content &amp; Proposal Autopilot</a>
+        <a href="#services">Ops Reporting &amp; Data-Sync Bot</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:nico.autoventure@gmail.com">nico.autoventure@gmail.com</a>
+        <a href="#">LinkedIn</a>
+        <a href="#contact">Book a fit call</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AutoVenture Systems · Nico</span>
+      <span>Built with care. Powered by Claude.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); addEventListener('scroll', onScroll, {passive:true});
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // pricing monthly/annual toggle
+  const toggle = document.querySelector('.toggle');
+  toggle.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button'); if(!b) return;
+    toggle.querySelectorAll('button').forEach(x => x.classList.toggle('on', x===b));
+    const annual = b.dataset.term === 'annual';
+    document.querySelectorAll('table.pricing .num').forEach(n => {
+      n.textContent = annual ? n.dataset.a : n.dataset.m;
+    });
+  });
+</script>
+</body>
+</html>
